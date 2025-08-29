@@ -1,0 +1,41 @@
+version: "3.3"
+
+services:
+  server:
+    image: diffusers:latest
+    env_file: "../.env"
+    ports:
+      - "${BACKEND_PORT}:8888"
+    user:  "${UID_}:${GID_}"
+    volumes:
+      - $PWD/../:/app/
+      - $LOGS_DIR:/logs/
+      - $SAVE_DIR:/output/
+      - $MODELS_DIR:/models
+      - /etc/localtime:/etc/localtime  # set  time host
+    environment:
+      - HF_TOKEN=${HF_TOKEN}
+    working_dir: /app
+    # Enable GPU
+    deploy:
+      resources:
+        reservations:
+          devices:
+          - driver: nvidia
+            device_ids: [$GPU_ID]
+            capabilities: [gpu]
+    command: ["python3", "-m", "imgen.server", "--config", "/app/config.yaml"]
+
+  webui:
+    image: gradio:latest
+    env_file: "../.env"
+    ports:
+      - "${WEBUI_PORT}:7860"
+    user:  "${UID_}:${GID_}"
+    volumes:
+      - $PWD/../:/app/
+      - $SAVE_DIR:/output/
+    environment:
+      - GRADIO_TEMP_DIR=/app/.cache
+    working_dir: /app
+    command: ["python3", "-m", "imgen.webui"]
