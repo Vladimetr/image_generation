@@ -4,6 +4,10 @@ import traceback
 from datetime import datetime
 import logging
 import yaml
+from random import choice
+import string
+
+ID_VALID_CHARS : list = string.ascii_lowercase + string.digits
 
 
 class Logger:
@@ -113,8 +117,10 @@ def exception2traceback(exception: Exception, oneline=False) -> str:
     return tb
 
 
-def generate_id() -> str:
-    return "ddadawdw"
+def generate_id(length:int=10) -> str:
+    rand_id = ''.join(choice(ID_VALID_CHARS) \
+                      for _ in range(length))
+    return rand_id
 
 
 def load_config_from_yaml(config_yaml: str):
