@@ -6,11 +6,8 @@ import uvicorn
 import fastapi
 from pydantic import BaseModel, Field, ConfigDict
 from .model import init_model, InferParamError
-from . import SAVE_DIR, LOGS_DIR
+from . import SAVE_DIR, LOGS_DIR, CONFIG_YAML
 from . import utils
-
-
-CONFIG_YAML = "/app/config.yaml"
 
 
 class TestError(Exception):
@@ -104,7 +101,7 @@ def form_response(
 
 parser = argparse.ArgumentParser(description="Image generation service")
 parser.add_argument("--port", "-p", type=int, default=8888)
-parser.add_argument("--config", "-c", type=str, default="/app/config.yaml")
+parser.add_argument("--config", "-c", type=str, default=CONFIG_YAML)
 parser.add_argument("--debug", "-d", action="store_true", default=False)
 parser.add_argument("--n-workers", type=int, default=1)
 args = parser.parse_args()

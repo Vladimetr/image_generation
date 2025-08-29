@@ -12,9 +12,9 @@ docker run -it --rm \
     -p $BACKEND_PORT:8888 \
     -p $WEBUI_PORT:7860 \
     -v $PWD/../:/app/ \
-    -v $SAVE_DIR:/output \
     -v $LOGS_DIR:/logs \
     -v $MODELS_DIR:/models \
+    -v $IMAGES_DIR:/images \
     -w /app/ \
     -e HF_TOKEN=$HF_TOKEN \
     --user $UID_:$GID_ \

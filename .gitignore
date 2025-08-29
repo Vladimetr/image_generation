@@ -1,6 +1,7 @@
 models/
-output/
+images/
 logs/
+imgen/__pycache__
 imgen/debug.py
 .cache/
 .gradio/

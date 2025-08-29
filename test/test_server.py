@@ -7,11 +7,10 @@ from PIL import Image
 
 sys.path.append("/app")
 from imgen.utils import load_config_from_yaml
-from imgen import SAVE_DIR
+from imgen import SAVE_DIR, CONFIG_YAML
 
 
 URL = "http://localhost:8888"
-CONFIG_YAML = "/app/config.yaml"
 INPUT_ERROR = 422  # from pydantic
 INFER_PARAM_ERROR = 401
 

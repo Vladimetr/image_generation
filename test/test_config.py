@@ -3,9 +3,8 @@ import unittest
 
 sys.path.append("/app")
 from imgen.utils import load_config_from_yaml
+from imgen import CONFIG_YAML
 
-
-CONFIG_YAML = "/app/config.yaml"
 
 
 class TestConfig(unittest.TestCase):

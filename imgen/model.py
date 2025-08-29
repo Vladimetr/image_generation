@@ -3,10 +3,10 @@ import os
 from abc import ABCMeta, abstractmethod
 import torch
 from .utils import load_config_from_yaml
+from . import SAVE_DIR, CONFIG_YAML
 
 WIDTH, HEIGHT = 1024, 1024
 # should be divisible by 16
-SAVE_DIR = "/output"
 
 
 class InferParamError(Exception):
@@ -117,7 +117,7 @@ if __name__ == "__main__":
     parser.add_argument("--name", "-n", type=str, default="debug", help="Image name")
     parser.add_argument("--height", type=int, default=HEIGHT)
     parser.add_argument("--width", "-w", type=int, default=WIDTH)
-    parser.add_argument("--config", "-c", type=str, default="/app/config.yaml")
+    parser.add_argument("--config", "-c", type=str, default=CONFIG_YAML)
     args = parser.parse_args()
 
     config = load_config_from_yaml(args.config)

@@ -7,10 +7,7 @@ from PIL import Image
 sys.path.append("/app")
 from imgen.model import init_model
 from imgen.utils import load_config_from_yaml
-
-
-CONFIG_YAML = "/app/config.yaml"
-OUTPUT_DIR = "/output"
+from imgen import CONFIG_YAML
 
 
 class TestModel(unittest.TestCase):

@@ -2,25 +2,28 @@ Text to Image Generation
 =====================
 Use text description as prompt to get images with different sizes
 
+## Define variables in .env
+See `.env.example`
+>NOTE: create folders `IMAGES_DIR`, `LOGS_DIR`, `MODELS_DIR` before starting docker. Otherwise these folders will be created by root and you may face with permission denied promblem.
+
 ## Setup
 Build docker image for model inference via backend
 ```bash
 cd docker
 docker build -f ./Dockerfile.server -t imgen-server:latest
-```bash
-Build docker image for Web UI (if needed)
 ```
+
+Build docker image for Web UI (if needed)
+```bash
 cd docker
 docker build -f ./Dockerfile.webui -t imgen-webui:latest
 ```
+
 Build docker image for tests
 ```bash
 cd docker
 docker build -f ./Dockerfile.test -t imgen-test:latest
 ```
-
-## Define variables in .env
-See `.env.example`
 
 ## Run container for debug
 Run docker container for debug

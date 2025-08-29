@@ -4,10 +4,9 @@ from PIL import Image
 import gradio as gr
 import requests
 from .utils import load_config_from_yaml
+from . import SAVE_DIR, CONFIG_YAML
 
-SAVE_DIR = "/app/output"
 BACKEND_URL = "http://server:8888"
-CONFIG_YAML = "/app/config.yaml"
 params: List[str] = []  # for match with *args. Will be defined later
 
 
